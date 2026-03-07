@@ -23,7 +23,7 @@ public class MemberProfileController {
             return ResponseEntity.ok(ApiResponse.success(user));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -36,7 +36,7 @@ public class MemberProfileController {
             return ResponseEntity.ok(ApiResponse.success(user, "Cập nhật thông tin thành công"));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 }

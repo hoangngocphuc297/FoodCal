@@ -31,7 +31,7 @@ public class AuthController {
             return ResponseEntity.ok(ApiResponse.success(response, "Đăng ký thành công"));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -44,24 +44,23 @@ public class AuthController {
                 Admin admin = adminOpt.get();
                 if (admin.getPassword().equals(request.getPassword())) {
                     LoginResponse response = new LoginResponse(
-                        admin.getAdminId(),
-                        admin.getUsername(),
-                        admin.getFullName(),
-                        "ADMIN"
-                    );
+                            admin.getAdminId(),
+                            admin.getUsername(),
+                            admin.getFullName(),
+                            "ADMIN");
                     return ResponseEntity.ok(ApiResponse.success(response, "Đăng nhập thành công"));
                 } else {
                     return ResponseEntity.badRequest()
-                        .body(ApiResponse.error("Sai tên đăng nhập hoặc mật khẩu"));
+                            .body(ApiResponse.error("Sai tên đăng nhập hoặc mật khẩu"));
                 }
             }
-            
+
             // Nếu không phải admin, kiểm tra user
             LoginResponse response = userService.login(request);
             return ResponseEntity.ok(ApiResponse.success(response, "Đăng nhập thành công"));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 }

@@ -30,10 +30,10 @@ public class DailyLogService {
 
     public void logFood(LogFoodRequest request) {
         User user = userRepository.findById(request.getUserId())
-            .orElseThrow(() -> new RuntimeException("Không tìm thấy người dùng"));
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy người dùng"));
 
         Food food = foodRepository.findById(request.getFoodId())
-            .orElseThrow(() -> new RuntimeException("Không tìm thấy thực phẩm"));
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy thực phẩm"));
 
         // Tính tổng calories dựa trên số lượng
         float totalCalories = food.getCalories() * request.getQuantity();
@@ -52,14 +52,14 @@ public class DailyLogService {
 
     public DailySummaryDTO getDailySummary(Long userId, LocalDate date) {
         User user = userRepository.findById(userId)
-            .orElseThrow(() -> new RuntimeException("Không tìm thấy người dùng"));
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy người dùng"));
 
         List<DailyLog> logs = dailyLogRepository.findByUserIdAndDate(userId, date);
 
         // Tính tổng calories
         float totalCalories = logs.stream()
-            .map(DailyLog::getTotalCalories)
-            .reduce(0f, Float::sum);
+                .map(DailyLog::getTotalCalories)
+                .reduce(0f, Float::sum);
 
         // Tính tổng protein, fat, carbs
         float totalProtein = 0f;
@@ -74,17 +74,17 @@ public class DailyLogService {
 
         // Convert logs to DTOs
         List<DailySummaryDTO.LogDTO> logDTOs = logs.stream()
-            .map(log -> {
-                DailySummaryDTO.LogDTO dto = new DailySummaryDTO.LogDTO();
-                dto.setLogId(log.getLogId());
-                dto.setFoodName(log.getFood().getName());
-                dto.setMealSession(log.getMealSession());
-                dto.setQuantity(log.getQuantity());
-                dto.setUnit(log.getFood().getUnit());
-                dto.setTotalCalories(log.getTotalCalories());
-                return dto;
-            })
-            .collect(Collectors.toList());
+                .map(log -> {
+                    DailySummaryDTO.LogDTO dto = new DailySummaryDTO.LogDTO();
+                    dto.setLogId(log.getLogId());
+                    dto.setFoodName(log.getFood().getName());
+                    dto.setMealSession(log.getMealSession());
+                    dto.setQuantity(log.getQuantity());
+                    dto.setUnit(log.getFood().getUnit());
+                    dto.setTotalCalories(log.getTotalCalories());
+                    return dto;
+                })
+                .collect(Collectors.toList());
 
         DailySummaryDTO summary = new DailySummaryDTO();
         summary.setDate(date);

@@ -26,7 +26,7 @@ public class MemberMenuController {
             return ResponseEntity.ok(ApiResponse.success(menuTypes));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -37,7 +37,7 @@ public class MemberMenuController {
             return ResponseEntity.ok(ApiResponse.success(menuType));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -48,7 +48,7 @@ public class MemberMenuController {
             return ResponseEntity.ok(ApiResponse.success(details));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -59,7 +59,7 @@ public class MemberMenuController {
             return ResponseEntity.ok(ApiResponse.success(shoppingList));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 }

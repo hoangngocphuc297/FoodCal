@@ -18,7 +18,7 @@ public class DailySummaryDTO {
     private Float totalFat;
     private Float totalCarbs;
     private List<LogDTO> logs;
-    
+
     @Data
     @NoArgsConstructor
     @AllArgsConstructor

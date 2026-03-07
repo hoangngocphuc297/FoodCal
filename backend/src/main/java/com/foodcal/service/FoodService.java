@@ -18,19 +18,19 @@ public class FoodService {
 
     public List<FoodDTO> getAllFoods() {
         return foodRepository.findAll().stream()
-            .map(this::convertToDTO)
-            .collect(Collectors.toList());
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
     }
 
     public List<FoodDTO> searchFoods(String keyword) {
         return foodRepository.searchByNameOrDescription(keyword).stream()
-            .map(this::convertToDTO)
-            .collect(Collectors.toList());
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
     }
 
     public FoodDTO getFoodById(Long foodId) {
         Food food = foodRepository.findById(foodId)
-            .orElseThrow(() -> new RuntimeException("Không tìm thấy thực phẩm"));
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy thực phẩm"));
         return convertToDTO(food);
     }
 
@@ -51,7 +51,7 @@ public class FoodService {
 
     public FoodDTO updateFood(Long foodId, CreateFoodRequest request) {
         Food food = foodRepository.findById(foodId)
-            .orElseThrow(() -> new RuntimeException("Không tìm thấy thực phẩm"));
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy thực phẩm"));
 
         food.setName(request.getName());
         food.setImageUrl(request.getImageUrl());

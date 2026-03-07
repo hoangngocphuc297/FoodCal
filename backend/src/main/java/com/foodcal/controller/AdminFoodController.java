@@ -23,7 +23,7 @@ public class AdminFoodController {
             return ResponseEntity.ok(ApiResponse.success(food, "Tạo thực phẩm thành công"));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -36,7 +36,7 @@ public class AdminFoodController {
             return ResponseEntity.ok(ApiResponse.success(food, "Cập nhật thực phẩm thành công"));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -47,7 +47,7 @@ public class AdminFoodController {
             return ResponseEntity.ok(ApiResponse.success(null, "Xóa thực phẩm thành công"));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 }

@@ -13,7 +13,7 @@ public class ShoppingListDTO {
     private Long menuTypeId;
     private String menuName;
     private List<ShoppingItem> items;
-    
+
     @Data
     @NoArgsConstructor
     @AllArgsConstructor

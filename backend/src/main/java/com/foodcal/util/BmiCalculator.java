@@ -4,6 +4,7 @@ public class BmiCalculator {
 
     /**
      * Tính BMI từ chiều cao và cân nặng
+     * 
      * @param height chiều cao (cm)
      * @param weight cân nặng (kg)
      * @return BMI
@@ -19,6 +20,7 @@ public class BmiCalculator {
 
     /**
      * Lấy trạng thái BMI (Thiếu cân, Bình thường, Thừa cân, Béo phì)
+     * 
      * @param bmi chỉ số BMI
      * @return trạng thái
      */
@@ -36,8 +38,9 @@ public class BmiCalculator {
 
     /**
      * Đề xuất lượng calories cần thiết hàng ngày
-     * @param bmi chỉ số BMI
-     * @param age tuổi
+     * 
+     * @param bmi    chỉ số BMI
+     * @param age    tuổi
      * @param gender giới tính ("Nam" hoặc "Nữ")
      * @return calories gợi ý
      */

@@ -24,7 +24,7 @@ public class GuestFoodController {
             return ResponseEntity.ok(ApiResponse.success(foods));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -35,7 +35,7 @@ public class GuestFoodController {
             return ResponseEntity.ok(ApiResponse.success(foods));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -46,7 +46,7 @@ public class GuestFoodController {
             return ResponseEntity.ok(ApiResponse.success(food));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 }

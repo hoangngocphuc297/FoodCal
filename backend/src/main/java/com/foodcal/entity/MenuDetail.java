@@ -13,22 +13,22 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MenuDetail {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "detail_id")
     private Long detailId;
-    
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "menu_type_id", nullable = false)
     private MenuType menuType;
-    
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "food_id", nullable = false)
     private Food food;
-    
+
     @Column(name = "meal_session", length = 50)
     private String mealSession; // "Sáng", "Trưa", "Tối"
-    
+
     private Float quantity; // Số lượng gợi ý
 }

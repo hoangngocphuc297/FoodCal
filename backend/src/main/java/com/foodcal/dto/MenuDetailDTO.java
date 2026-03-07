@@ -17,7 +17,7 @@ public class MenuDetailDTO {
     private List<MealItem> breakfast;
     private List<MealItem> lunch;
     private List<MealItem> dinner;
-    
+
     @Data
     @NoArgsConstructor
     @AllArgsConstructor

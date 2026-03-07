@@ -26,7 +26,7 @@ public class MemberDailyLogController {
             return ResponseEntity.ok(ApiResponse.success(null, "Ghi nhật ký thành công"));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -39,7 +39,7 @@ public class MemberDailyLogController {
             return ResponseEntity.ok(ApiResponse.success(summary));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 
@@ -50,7 +50,7 @@ public class MemberDailyLogController {
             return ResponseEntity.ok(ApiResponse.success(null, "Xóa nhật ký thành công"));
         } catch (Exception e) {
             return ResponseEntity.badRequest()
-                .body(ApiResponse.error(e.getMessage()));
+                    .body(ApiResponse.error(e.getMessage()));
         }
     }
 }
