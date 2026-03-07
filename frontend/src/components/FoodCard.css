@@ -1,0 +1,216 @@
+.food-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  border: 1px solid #f1f5f9;
+  position: relative;
+}
+
+.food-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  border-color: #e2e8f0;
+}
+
+.food-image {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+.food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.food-card:hover .food-image img {
+  transform: scale(1.05);
+}
+
+.add-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.9);
+  backdrop-filter: blur(10px);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.food-card:hover .add-button {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.add-button:hover {
+  background: #2563eb;
+  transform: scale(1.1);
+}
+
+.calories-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.calories-badge svg {
+  color: #fbbf24;
+}
+
+.food-info {
+  padding: 1.5rem;
+}
+
+.food-info h3 {
+  margin: 0 0 0.75rem 0;
+  color: #1f2937;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.food-description {
+  color: #6b7280;
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.food-nutrition {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem;
+}
+
+.calories-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.calories-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #059669;
+}
+
+.calories-unit {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.macros {
+  display: flex;
+  gap: 1rem;
+}
+
+.macro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.macro-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+
+.macro-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.macro.protein .macro-value {
+  color: #dc2626;
+}
+
+.macro.fat .macro-value {
+  color: #ca8a04;
+}
+
+.macro.carbs .macro-value {
+  color: #059669;
+}
+
+/* Loading state */
+.food-card.loading {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  cursor: default;
+}
+
+.food-card.loading:hover {
+  transform: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Error state */
+.food-image img[src*="placeholder"] {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .food-image {
+    height: 180px;
+  }
+
+  .food-info {
+    padding: 1rem;
+  }
+
+  .food-info h3 {
+    font-size: 1.125rem;
+  }
+
+  .macros {
+    gap: 0.75rem;
+  }
+
+  .macro {
+    padding: 0.375rem;
+  }
+}

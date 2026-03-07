@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Admin API</title>
+</head>
+
+<body>
+    <h1>Test Admin API</h1>
+
+    <div>
+        <h3>Test Create Food</h3>
+        <button onclick="testCreateFood()">Create Test Food</button>
+        <div id="createResult"></div>
+    </div>
+
+    <div>
+        <h3>Test List Foods</h3>
+        <button onclick="testListFoods()">List All Foods</button>
+        <div id="listResult"></div>
+    </div>
+
+    <div>
+        <h3>Test Login</h3>
+        <button onclick="testLogin()">Login as Admin</button>
+        <div id="loginResult"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+
+        async function testCreateFood() {
+            try {
+                const response = await fetch(`${API_BASE}/admin/foods`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'Test Food from HTML',
+                        unit: 'grams',
+                        calories: 100,
+                        protein: 10,
+                        fat: 5,
+                        carbs: 15,
+                        description: 'Test food from HTML page',
+                        imageUrl: 'https://example.com/test.jpg'
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('createResult').innerHTML = JSON.stringify(data, null, 2);
+            } catch (err) {
+                document.getElementById('createResult').innerHTML = 'Error: ' + err.message;
+            }
+        }
+
+        async function testListFoods() {
+            try {
+                const response = await fetch(`${API_BASE}/guest/foods`);
+                const data = await response.json();
+                document.getElementById('listResult').innerHTML = JSON.stringify(data, null, 2);
+            } catch (err) {
+                document.getElementById('listResult').innerHTML = 'Error: ' + err.message;
+            }
+        }
+
+        async function testLogin() {
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: 'admin',
+                        password: 'admin123'
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('loginResult').innerHTML = JSON.stringify(data, null, 2);
+            } catch (err) {
+                document.getElementById('loginResult').innerHTML = 'Error: ' + err.message;
+            }
+        }
+    </script>
+</body>
+
+</html>
