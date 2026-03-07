@@ -16,7 +16,7 @@ const Register = () => {
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { setUserData } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -38,9 +38,9 @@ const Register = () => {
         weight: parseFloat(formData.weight),
         age: parseInt(formData.age),
       });
-      
+
       if (response.data.success) {
-        login(response.data.data);
+        setUserData(response.data.data);
         navigate('/member/dashboard');
       } else {
         setError(response.data.message);
@@ -57,7 +57,7 @@ const Register = () => {
       <div className="auth-box register-box">
         <h2>Đăng ký tài khoản</h2>
         {error && <div className="error-message">{error}</div>}
-        
+
         <form onSubmit={handleSubmit}>
           <div className="form-row">
             <div className="form-group">

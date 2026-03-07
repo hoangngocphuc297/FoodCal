@@ -39,6 +39,11 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem('user', JSON.stringify(updatedUser));
   };
 
+  const setUserData = (userData) => {
+    setUser(userData);
+    localStorage.setItem('user', JSON.stringify(userData));
+  };
+
   const isAdmin = () => {
     return user && user.message === 'ADMIN';
   };
@@ -49,6 +54,7 @@ export const AuthProvider = ({ children }) => {
       login,
       logout,
       updateUserProfile,
+      setUserData,
       loading,
       isAdmin: isAdmin()
     }}>

@@ -106,16 +106,6 @@ const Login = () => {
             </Link>
           </p>
 
-          <div className="login-types">
-            <div className="login-type">
-              <User size={16} />
-              <span>Thành viên: Quản lý dinh dưỡng cá nhân</span>
-            </div>
-            <div className="login-type">
-              <Shield size={16} />
-              <span>Admin: Quản lý hệ thống và nội dung</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>
